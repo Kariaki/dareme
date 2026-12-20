@@ -52,7 +52,7 @@ export function useRoom(code: string): UseRoom {
   const [joinInfo, setJoinInfo] = useState<JoinInfo>();
   const [pending, setPending] = useState(false);
   const [actionError, setActionError] = useState<UseRoomError>();
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState(0); // set from effects only (no clock reads during render/prerender)
 
   const versionRef = useRef(-1);
   const [offset, setOffset] = useState(0); // server clock − phone clock
@@ -167,8 +167,13 @@ export function useRoom(code: string): UseRoom {
   const running = snap?.state.status === 'in_progress';
   useEffect(() => {
     if (!running) return;
-    const id = setInterval(() => setNow(Date.now()), 1_000);
-    return () => clearInterval(id);
+    const tick = () => setNow(Date.now());
+    const first = setTimeout(tick, 0);
+    const id = setInterval(tick, 1_000);
+    return () => {
+      clearTimeout(first);
+      clearInterval(id);
+    };
   }, [running]);
 
   const act = useCallback(
@@ -220,7 +225,7 @@ export function useRoom(code: string): UseRoom {
   );
 
   const state = snap?.state;
-  const stalled = state ? isStalled(state, DARES, now + offset) : false;
+  const stalled = state && now > 0 ? isStalled(state, DARES, now + offset) : false;
 
   return { status, error, state, version: snap?.version, meId: snap?.meId, name: snap?.name, joinInfo, pending, stalled, actionError, act, join, refetch };
 }
