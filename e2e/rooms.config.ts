@@ -1,10 +1,10 @@
-// Playwright config for the multiplayer e2e only (track 4). Track 2 owns playwright.config.ts;
-// at integration the lead can fold this into it. Needs local Supabase running and .env.local.
-//   npx playwright test -c e2e/rooms.config.ts
+// Playwright config for the multiplayer e2e only. Needs local Supabase running and .env.local.
+// Its own port, so it never reuses a dev server started without the shortened idle window.
+//   npm run e2e:rooms   (npm run e2e:all runs solo, cards and rooms)
 import path from 'node:path';
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env.ROOMS_E2E_PORT ?? 3100);
+const PORT = Number(process.env.ROOMS_E2E_PORT ?? 3110);
 
 export default defineConfig({
   testDir: '.',

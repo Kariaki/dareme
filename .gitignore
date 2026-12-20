@@ -42,3 +42,5 @@ next-env.d.ts
 
 .superpowers/
 !.env.example
+test-results/
+playwright-report/

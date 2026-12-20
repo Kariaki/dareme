@@ -38,7 +38,7 @@ async function Challenge({ params }: Pick<PageProps<'/challenge/[challengeId]'>,
 
 function Live({ c }: { c: PublicChallenge }) {
   const p = PERSONAS[c.personaId];
-  const href = `/play/solo?rounds=${c.config.rounds}&difficulty=${c.config.difficulty}&from=${c.id}`;
+  const href = `/play/solo?rounds=${c.config.rounds}&difficulty=${c.config.difficulty}&from=${c.id}&nick=${encodeURIComponent(c.nickname)}`;
   return (
     <Screen className="gap-6">
       <Wordmark size="sm" className="mt-2" />

@@ -102,6 +102,14 @@ describe('act', () => {
     expect(ok.ok).toBe(true);
   });
 
+  it('a family room needs two players to start (family solo is the one-phone game)', async () => {
+    const { repo, code } = await room({ ...friends, mode: 'family' });
+    expect(await act(repo, { code, ownerId: 'o-host', action: { type: 'START' } }, T0 + 1)).toEqual({ ok: false, error: 'too_few_players' });
+    const joined = await joinRoom(repo, { code, ownerId: 'o2', nickname: 'Bo', avatar: 'bolt' }, T0 + 2);
+    if (!('playerId' in joined)) throw new Error('join failed');
+    expect((await act(repo, { code, ownerId: 'o-host', action: { type: 'START' } }, T0 + 3)).ok).toBe(true);
+  });
+
   it('rejects non-members and server-internal actions', async () => {
     const { repo, code } = await room();
     expect(await act(repo, { code, ownerId: 'stranger', action: { type: 'START' } }, T0)).toEqual({ ok: false, error: 'unauthorised' });

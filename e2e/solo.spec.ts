@@ -5,8 +5,6 @@ import { DARES } from '../src/content/dares';
 import type { GameState } from '../src/engine/types';
 
 // Before track 1's persona engine merges, only check that a persona title renders.
-// With the real engine, run with E2E_REAL_PERSONAS=1 to check the exact personas.
-const REAL_PERSONAS = process.env.E2E_REAL_PERSONAS === '1';
 const ANY_PERSONA = new RegExp(
   Object.values(PERSONAS).map((p) => p.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'),
 );
@@ -51,7 +49,7 @@ test('solo game to persona', async ({ page }) => {
   await expect(page.getByRole('heading', { name: /the dares are over/i })).toBeVisible();
   await page.waitForURL(/\/results\//);
   const heading = await personaHeading(page);
-  if (REAL_PERSONAS) await expect(heading).toHaveText('Fearless Legend');
+  await expect(heading).toHaveText(/Fearless Legend/);
 });
 
 test('skip everything', async ({ page }) => {
@@ -61,7 +59,7 @@ test('skip everything', async ({ page }) => {
     if (i < 4) await expect(page.getByTestId('round-feedback')).toContainText('Strategic retreat? Interesting.');
   }
   const heading = await personaHeading(page);
-  if (REAL_PERSONAS) await expect(heading).toHaveText('Professional Chicken');
+  await expect(heading).toHaveText(/Professional Chicken/);
 });
 
 test('resumes after reload mid-dare', async ({ page }) => {

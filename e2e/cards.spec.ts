@@ -150,7 +150,9 @@ test('challenge link opens challenge page', async ({ page }) => {
   await expect(page.getByTestId('challenge-url')).toHaveText(url!);
   await page.goto(`/challenge/${id}`);
   await expect(page.getByRole('heading', { name: 'The Christmas Menace' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Beat this score' })).toHaveAttribute('href', `/play/solo?rounds=10&difficulty=spicy&from=${id}`);
+  await expect(page.getByRole('link', { name: 'Beat this score' })).toHaveAttribute('href', `/play/solo?rounds=10&difficulty=spicy&from=${id}&nick=Tomi`);
+  await page.getByRole('link', { name: 'Beat this score' }).click();
+  await expect(page.getByText("Beating Tomi's score")).toBeVisible();
 });
 
 test('expired or unknown challenge shows recovery', async ({ page }) => {

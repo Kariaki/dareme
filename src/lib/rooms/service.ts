@@ -1,5 +1,5 @@
 import { applyAction, createGame, sanitiseNickname } from '@/engine';
-import { COUPLES_PLAYERS, MAX_PLAYERS, ROOM_TTL_MS } from '@/engine/constants';
+import { COUPLES_PLAYERS, MAX_PLAYERS, MIN_PLAYERS, ROOM_TTL_MS } from '@/engine/constants';
 import type { Action, AvatarId, ClientActionType, GameConfig, GameState } from '@/engine/types';
 import { generateCode } from './code';
 import type { RoomError, RoomRecord, RoomRepo } from './repo';
@@ -138,6 +138,8 @@ export async function act(
     if (rec.state.status === 'expired') return { error: 'expired' };
     const by = await repo.findPlayerId(rec.roomId, input.ownerId);
     if (!by || !rec.state.players.some((p) => p.id === by)) return { error: 'unauthorised' };
+    // The engine lets Family start with one player (family solo on one phone); a room always needs two.
+    if (type === 'START' && activeCount(rec.state) < MIN_PLAYERS) return { error: 'too_few_players' };
     if (type === 'START' || type === 'LEAVE') return [{ type, by }];
     if (!turnId) return { error: 'invalid_transition' };
     return [{ type, by, turnId }];

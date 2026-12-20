@@ -6,6 +6,8 @@ const baseURL = process.env.E2E_BASE_URL ?? `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: './e2e',
+  // Room tests need local Supabase and a shortened idle window: they run from e2e/rooms.config.ts (npm run e2e:rooms).
+  testIgnore: 'rooms.spec.ts',
   timeout: 60_000,
   expect: { timeout: 10_000 },
   fullyParallel: false,

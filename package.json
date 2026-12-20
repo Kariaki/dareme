@@ -11,6 +11,8 @@
     "test:watch": "vitest",
     "typecheck": "next typegen && tsc --noEmit",
     "e2e": "playwright test",
+    "e2e:rooms": "playwright test -c e2e/rooms.config.ts",
+    "e2e:all": "playwright test && playwright test -c e2e/rooms.config.ts",
     "db:test": "psql \"$(supabase status -o env | sed -n \"s/^DB_URL=\\\"\\(.*\\)\\\"/\\1/p\")\" -q -f supabase/tests/0001_init.sql",
     "dares:review": "tsx scripts/export-dares-review.ts > docs/DARES_REVIEW.md"
   },
