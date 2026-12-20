@@ -9,6 +9,7 @@ import { soloDares, SOLO_PLAYER_ID } from '@/lib/solo/store';
 import { TurnStage } from './TurnStage';
 import { GameIntro } from './GameIntro';
 import { GameOver } from './GameOver';
+import { RecapLoader } from '@/components/recap/RecapLoader';
 
 const introKey = (id: string) => `dareme:intro:${id}`;
 
@@ -25,6 +26,7 @@ export function SoloGame({ params }: { params: Promise<{ sessionId: string }> })
   const { state, status, act } = useSoloGame(id);
   const router = useRouter();
   const [introDone, setIntroDone] = useState(false);
+  const [recapHere, setRecapHere] = useState(false);
 
   const finishIntro = useCallback(() => {
     try {
@@ -35,7 +37,15 @@ export function SoloGame({ params }: { params: Promise<{ sessionId: string }> })
     setIntroDone(true);
   }, [id]);
 
-  const toResults = useCallback(() => router.push(`/results/${id}`), [id, router]);
+  const toResults = useCallback(() => {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      // Offline: the results page can't be fetched, but the results are on this phone. Show them here.
+      window.history.pushState(null, '', `/results/${id}`);
+      setRecapHere(true);
+    } else {
+      router.push(`/results/${id}`);
+    }
+  }, [id, router]);
 
   if (status === 'loading') return <Screen tone="ink"><span className="sr-only">Loading your game</span></Screen>;
 
@@ -55,6 +65,7 @@ export function SoloGame({ params }: { params: Promise<{ sessionId: string }> })
   }
 
   if (state.status === 'completed') {
+    if (recapHere) return <RecapLoader sessionId={id} />;
     return (
       <Screen tone="ink">
         <GameOver href={`/results/${id}`} onDone={toResults} />
