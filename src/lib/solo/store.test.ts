@@ -2,7 +2,7 @@
 import { it, expect, beforeEach, vi } from 'vitest';
 vi.mock('@/lib/analytics', () => ({ track: vi.fn() }));
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { loadSoloGame, saveSoloGame, startSoloGame, soloDares } from './store';
+import { _forgetMemory, loadSoloGame, saveSoloGame, startSoloGame, soloDares } from './store';
 import { useSoloGame } from './useSoloGame';
 import { currentTurn } from '@/engine';
 import { loadResults } from '@/lib/results';
@@ -30,6 +30,7 @@ it('resumes after reload', async () => {
   act(() => first.result.current.act('ACCEPT'));
   const before = first.result.current.state!;
   first.unmount();
+  _forgetMemory(); // a reload starts with nothing in memory
   const second = renderHook(() => useSoloGame(s.id));
   await waitFor(() => expect(second.result.current.status).toBe('ready'));
   expect(second.result.current.state).toEqual(before);
