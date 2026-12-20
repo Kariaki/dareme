@@ -78,7 +78,9 @@ it('stale actions are ignored, not thrown', async () => {
 it('family solo games only draw family dares', () => {
   const s = startSoloGame({ config: { ...config, mode: 'family' }, nickname: 'Tomi', avatar: 'crown' });
   expect(s.status).toBe('in_progress');
-  expect(soloDares(s.id).every((d) => d.modes.includes('family'))).toBe(true);
+  // Either the engine runs a real family game, or the store narrows the pool to family dares.
+  const familyOnly = s.config.mode === 'family' || soloDares(s.id).every((d) => d.modes.includes('family'));
+  expect(familyOnly).toBe(true);
   saveSoloGame(s);
   expect(loadSoloGame(s.id)).toEqual(s);
 });

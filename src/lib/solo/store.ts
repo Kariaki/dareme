@@ -9,8 +9,8 @@ const CURRENT = 'dareme:current';
 export const SOLO_PLAYER_ID = 'me';
 
 /**
- * The engine needs 2+ players for a `family` game, so a solo family game runs as a `solo`
- * game drawn from the family-safe pool only. The pool choice is stored beside the game.
+ * Older engines need 2+ players for a `family` game. Then a solo family game runs as a `solo`
+ * game drawn from the family-safe pool only, and the pool choice is stored beside the game.
  */
 function familyDares(): Dare[] {
   return DARES.filter((d) => d.modes.includes('family') && d.modes.includes('solo'));
@@ -32,25 +32,23 @@ function randomSeed(): number {
 }
 
 export function startSoloGame(input: { config: GameConfig; nickname: string; avatar: AvatarId }): GameState {
-  const family = input.config.mode === 'family';
-  const config: GameConfig = { ...input.config, mode: 'solo' };
   const id = crypto.randomUUID();
   const now = Date.now();
-  if (family) {
+  const seed = randomSeed();
+  const host = { id: SOLO_PLAYER_ID, nickname: input.nickname, avatar: input.avatar };
+  const begin = (config: GameConfig) =>
+    applyAction(createGame({ id, config, host, seed, now }), { type: 'START', by: SOLO_PLAYER_ID }, now, soloDares(id));
+
+  let started = begin(input.config);
+  if (!started.ok && started.error === 'too_few_players' && input.config.mode === 'family') {
+    // Engine without one-player family games: play as solo, drawing from the family pool only.
     try {
       localStorage.setItem(poolKey(id), 'family');
     } catch {
       // ignore
     }
+    started = begin({ ...input.config, mode: 'solo' });
   }
-  const created = createGame({
-    id,
-    config,
-    host: { id: SOLO_PLAYER_ID, nickname: input.nickname, avatar: input.avatar },
-    seed: randomSeed(),
-    now,
-  });
-  const started = applyAction(created, { type: 'START', by: SOLO_PLAYER_ID }, now, soloDares(id));
   if (!started.ok) throw new Error(`Could not start solo game: ${started.error}`);
   saveSoloGame(started.state);
   return started.state;
