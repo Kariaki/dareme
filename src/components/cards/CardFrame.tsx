@@ -60,8 +60,8 @@ export function Deco({ style, children }: { style: CSSProperties; children?: Rea
 
 /** A text block that must stay inside the card. The overflow e2e checks every `data-fit`. */
 export function T({ as: Tag = 'p', style, children, ...rest }: { as?: 'p' | 'h1' | 'h2' | 'span' | 'div'; style?: CSSProperties; children: ReactNode } & Record<`data-${string}`, string>) {
-  const balance: CSSProperties = Tag === 'h1' ? { textWrap: 'balance' } : {};
-  return <Tag data-fit="" style={{ margin: 0, ...wrap, ...balance, ...style }} {...rest}>{children}</Tag>;
+  // Balanced lines: a name or title that must wrap splits evenly instead of leaving one word behind.
+  return <Tag data-fit="" style={{ margin: 0, ...wrap, textWrap: 'balance', ...style }} {...rest}>{children}</Tag>;
 }
 
 export function Invite({ color, size = 36, style }: { color: string; size?: number; style?: CSSProperties }) {
