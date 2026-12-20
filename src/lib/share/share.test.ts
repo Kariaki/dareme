@@ -7,7 +7,7 @@ const input = { blob, text: 'hello', filename: 'dareme.png' };
 const nav = navigator as Navigator & { canShare?: unknown; share?: unknown };
 
 function stubShare(canShare: boolean, share: () => Promise<void>) {
-  const s = vi.fn((_data: ShareData) => share());
+  const s = vi.fn((data: ShareData) => (void data, share()));
   Object.defineProperty(nav, 'canShare', { value: vi.fn(() => canShare), configurable: true });
   Object.defineProperty(nav, 'share', { value: s, configurable: true });
   return s;
