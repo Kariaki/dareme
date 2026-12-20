@@ -38,7 +38,7 @@ const bundle = {
 };
 
 /** Seed solo results on this phone; optionally take Web Share away or stub it. */
-async function openShare(page: Page, share: 'none' | 'abort' = 'none') {
+async function openShare(page: Page, share: 'none' | 'abort' | 'keep' = 'none') {
   await page.addInitScript(
     ([key, value, mode]) => {
       localStorage.setItem(key, value);
@@ -46,7 +46,7 @@ async function openShare(page: Page, share: 'none' | 'abort' = 'none') {
       if (mode === 'none') {
         Object.defineProperty(nav, 'share', { value: undefined, configurable: true });
         Object.defineProperty(nav, 'canShare', { value: undefined, configurable: true });
-      } else {
+      } else if (mode === 'abort') {
         Object.defineProperty(nav, 'canShare', { value: () => true, configurable: true });
         Object.defineProperty(nav, 'share', { value: () => Promise.reject(new DOMException('cancelled', 'AbortError')), configurable: true });
       }
@@ -97,6 +97,32 @@ test('share falls back to save + WhatsApp link without file sharing', async ({ p
   expect(wa.url()).toContain('https://wa.me/?text=');
   expect(decodeURIComponent(wa.url())).toContain("Apparently, I'm a Certified Christmas Menace. I completed 8 out of 10 dares.");
   await expect(page.getByRole('status')).toContainText('Add it to your Status from WhatsApp');
+  // WhatsApp already opened in a new tab: no second "Open WhatsApp" button.
+  await expect(page.getByRole('link', { name: 'Open WhatsApp' })).toHaveCount(0);
+});
+
+test('native share opens straight from the tap with a ready image', async ({ page }) => {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __tap: number; __shared: number; __files: number };
+    document.addEventListener('click', () => (w.__tap = performance.now()), true);
+    const nav = navigator as Navigator & Record<string, unknown>;
+    Object.defineProperty(nav, 'canShare', { value: () => true, configurable: true });
+    Object.defineProperty(nav, 'share', {
+      value: (data: ShareData) => { w.__shared = performance.now(); w.__files = data.files?.length ?? 0; return Promise.resolve(); },
+      configurable: true,
+    });
+  });
+  await openShare(page, 'keep');
+  // The image is made ahead of the tap (iOS only allows the sheet right after a tap).
+  await expect(page.locator('[data-image-ready="story"]')).toBeAttached({ timeout: 15000 });
+  await page.getByRole('button', { name: 'Share on WhatsApp' }).click();
+  await page.waitForFunction(() => (window as unknown as { __shared?: number }).__shared !== undefined);
+  const { tap, shared, files } = await page.evaluate(() => {
+    const w = window as unknown as { __tap: number; __shared: number; __files: number };
+    return { tap: w.__tap, shared: w.__shared, files: w.__files };
+  });
+  expect(files).toBe(1);
+  expect(shared - tap).toBeLessThan(100);
 });
 
 test('cancelling the share sheet shows nothing', async ({ page }) => {

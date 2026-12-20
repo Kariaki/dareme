@@ -22,7 +22,7 @@ Actions, in order: **Share on WhatsApp**, **Save image**, **Challenge a friend**
 
 ### 1. Share on WhatsApp
 
-1. Export the PNG for the chosen format.
+1. The PNG for the chosen format is exported as soon as its preview shows, and kept per format. iOS opens the share sheet only right after a tap, so the tap must not wait for an export. If the image isn't ready yet, the tap exports first.
 2. If the browser can share files (`navigator.canShare({ files })`), open the native share sheet with the PNG and the challenge message. The player picks WhatsApp (or anything else).
    - Player closes the sheet (`AbortError`): nothing is logged and nothing is shown.
    - Any other refusal (for example `NotAllowedError` when the tap's user activation ran out during export) counts as "cannot share files" and goes to step 3.
@@ -70,7 +70,7 @@ Share events record **intent**, never delivery: we cannot know whether a post we
 
 | Event | When | Props |
 |---|---|---|
-| `image_generated` | A PNG export succeeded | `format` |
+| `image_generated` | A PNG export succeeded (made ahead of the tap, once per format viewed) | `format` |
 | `share_initiated` | Native sheet returned "shared" (`method: native`), or the fallback opened WhatsApp (`wa_link`), or the player tapped Send the challenge (`wa_challenge`) or Copy challenge (`copy_link`) | `method`, `format` |
 | `image_saved` | Save image, or the save step of the fallback (`via: share_fallback`) | `format`, `via?` |
 | `challenge_opened` | The challenge page loaded for a live challenge | `challenge`, `persona` |

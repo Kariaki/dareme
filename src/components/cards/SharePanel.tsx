@@ -76,17 +76,43 @@ export function SharePanel({ sessionId }: { sessionId: string }) {
     return () => ro.disconnect();
   }, [loaded, format]);
 
+  // PNGs made ahead of the tap, one per format. iOS only opens the share sheet right after a tap,
+  // so the Share tap must not wait for an export.
+  const images = useRef(new Map<CardFormat, Blob>());
+  const [readyFormat, setReadyFormat] = useState<CardFormat | null>(null);
+
+  /** Exports the card currently in the preview (its own data-format decides the size). */
   const makeImage = useCallback(async (): Promise<Blob | null> => {
     const node = previewRef.current?.querySelector<HTMLElement>('[data-card-root]');
-    if (!node) return null;
+    const nodeFormat = node?.dataset.format as CardFormat | undefined;
+    if (!node || !nodeFormat) return null;
+    const cached = images.current.get(nodeFormat);
+    if (cached) return cached;
     try {
-      const blob = await exportCard(node, format);
-      track('image_generated', { format });
+      const blob = await exportCard(node, nodeFormat);
+      images.current.set(nodeFormat, blob);
+      track('image_generated', { format: nodeFormat });
       return blob;
     } catch {
       return null;
     }
-  }, [format]);
+  }, []);
+
+  useEffect(() => {
+    if (!loaded || loaded === 'loading') return;
+    let live = true;
+    setReadyFormat(images.current.has(format) ? format : null);
+    // Let the preview for this format paint first.
+    const t = setTimeout(() => {
+      makeImage().then((blob) => {
+        if (live && blob) setReadyFormat(format);
+      });
+    }, 50);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [loaded, format, makeImage]);
 
   if (loaded === 'loading') {
     return <p className="m-auto text-cream/70" role="status">Loading your card…</p>;
@@ -127,7 +153,9 @@ export function SharePanel({ sessionId }: { sessionId: string }) {
       track('image_saved', { format, via: 'share_fallback' });
       track('share_initiated', { method: 'wa_link', format });
       const wa = whatsappUrl(text);
-      const tab = window.open(wa, '_blank', 'noopener');
+      // Not 'noopener' in the features: that makes window.open return null even when the tab opened.
+      const tab = window.open(wa, '_blank');
+      if (tab) tab.opener = null;
       setNotice({ tone: 'info', text: STATUS_HINT, waLink: tab ? undefined : wa });
     }
     // 'cancelled': the player closed the sheet. Nothing to log or show.
@@ -188,7 +216,7 @@ export function SharePanel({ sessionId }: { sessionId: string }) {
       <h1 className="font-display text-3xl font-black leading-none">Your card is ready.</h1>
 
       <div className="flex justify-center">
-        <div ref={previewRef} className="overflow-hidden rounded-2xl shadow-[0_8px_0_#000]">
+        <div ref={previewRef} data-image-ready={readyFormat ?? undefined} className="overflow-hidden rounded-2xl shadow-[0_8px_0_#000]">
           <CardPreview format={format} width={previewWidth}>
             <PersonaCard result={me} format={format} rank={rank} />
           </CardPreview>
@@ -202,7 +230,7 @@ export function SharePanel({ sessionId }: { sessionId: string }) {
             type="button"
             role="radio"
             aria-checked={format === f}
-            onClick={() => setFormat(f)}
+            onClick={() => { setFormat(f); setNotice(null); }}
             className={`min-h-11 rounded-full px-2 text-sm font-bold ring-2 ring-cream/40 ${format === f ? 'bg-cream text-ink' : 'text-cream'}`}
           >
             {FORMAT_LABELS[f]}
