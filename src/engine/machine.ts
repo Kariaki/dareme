@@ -40,7 +40,9 @@ const activePlayers = (s: GameState): PlayerSlot[] =>
   s.players.filter((p) => !p.left).sort((a, b) => a.joinOrder - b.joinOrder);
 
 const capacity = (c: GameConfig) => (c.mode === 'couples' ? COUPLES_PLAYERS : c.mode === 'solo' ? 1 : MAX_PLAYERS);
-const minToStart = (c: GameConfig) => (c.mode === 'solo' ? 1 : c.mode === 'couples' ? COUPLES_PLAYERS : MIN_PLAYERS);
+// Family can be played solo ("Just me") or in a room, so it starts with one player.
+const minToStart = (c: GameConfig) =>
+  c.mode === 'solo' || c.mode === 'family' ? 1 : c.mode === 'couples' ? COUPLES_PLAYERS : MIN_PLAYERS;
 
 const fail = (error: EngineError): ApplyResult => ({ ok: false, error });
 
