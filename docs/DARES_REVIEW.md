@@ -8,10 +8,10 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 
 | Mode | Chill | Spicy | Chaos |
 |---|---|---|---|
-| Solo | 36 | 27 | 18 |
-| Friends | 46 | 41 | 32 |
-| Couples | 44 | 36 | 25 |
-| Family | 42 | 28 | 16 |
+| Solo | 36 | 29 | 16 |
+| Friends | 46 | 43 | 30 |
+| Couples | 44 | 38 | 23 |
+| Family | 42 | 29 | 15 |
 
 ## Solo
 
@@ -56,7 +56,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d035 | Explain Christmas to an alien who has never seen rice. |  | festive | 50 | anyone | 30 |  |
 | d036 | Make a Christmas wish out loud for the people you love. | Be specific. Vague wishes do not count. | kindness | 50 | anyone | 30 |  |
 
-### Spicy (27)
+### Spicy (29)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
@@ -76,7 +76,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d066 | Name three people you owe a thank-you and say it as if they are here. |  | kindness | 75 | anyone | 30 |  |
 | d067 | Do an impression of the relative who gives a speech at every family event. | Keep it loving. Start with "I will not take much of your time". | family | 75 | anyone | 45 |  |
 | d068 | Make your most dramatic slow-motion entrance into the room. |  | performance | 75 | anyone | 20 |  |
-| d069 | Say "It is done" in your most mysterious voice. Explain nothing. | Nobody gets to ask what is done. | mischief | 75 | anyone | 20 | Send it to a willing friend (optional): “It is done.” |
+| d069 | Say "It is done" in your most mysterious voice. Explain nothing. | Nobody gets to ask what is done. | mischief | 75 | anyone | 20 | Send it to a willing friend (optional): “It is done. (The jollof plan, obviously 🎄)” |
 | d070 | Name the friend most likely to be late to a December party, and why. | Lovingly. They will hear about this. | friendship | 75 | anyone | 30 |  |
 | d071 | Rap a four-line verse about your December so far. |  | performance | 75 | anyone | 45 |  |
 | d072 | Describe yourself the way a Lagos estate agent would advertise a house. | "Spacious personality, constant light, close to the shops." | creativity | 75 | anyone | 30 |  |
@@ -87,24 +87,24 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d077 | Act out the moment the family finds out someone counted the meat in the pot. |  | family | 75 | anyone | 45 |  |
 | d078 | Lead an imaginary carol service: welcome, one song and the announcements. |  | festive | 75 | anyone | 45 |  |
 | d079 | Teach jollof to someone who has only ever seen it on TV, step by step. |  | creativity | 75 | anyone | 30 |  |
+| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 75 | anyone | 30 |  |
+| d110 | Talk in slow motion for the next 30 seconds. |  | mischief | 75 | anyone | 30 |  |
 
-### Chaos (18)
+### Chaos (16)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
 | d098 | Narrate the trailer for your December plans like a Nollywood blockbuster. | "In a city where the traffic never ends…" | performance | 100 | anyone | 45 |  |
 | d099 | Perform a one-person Christmas nativity play in 60 seconds. | Every role. Including the donkey. | festive | 100 | anyone | 60 |  |
-| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 100 | anyone | 30 |  |
 | d101 | Invent a new public holiday and give the speech announcing it. |  | creativity | 100 | anyone | 60 |  |
 | d102 | Act out a whole family Christmas lunch, playing every relative. |  | family | 100 | anyone | 60 |  |
-| d103 | Say exactly why someone in your life matters to you, as a voice note. | Playing alone? Say it out loud. Sending is up to you. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
+| d103 | Say out loud exactly why someone in your life matters to you. | Then send it as a voice note, only if you want to. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
 | d104 | Perform a Christmas carol of your choice as an opera. |  | performance | 100 | anyone | 45 |  |
 | d105 | Give a passionate speech defending Christmas rice from people who say "it is just rice". |  | festive | 100 | anyone | 45 |  |
-| d106 | Sing one line of a carol into a voice note for a friend. | Sending it is optional. And legendary. | mischief | 100 | anyone | 30 | Send the voice note (optional): “🎶 You have received a Christmas performance. No refunds.” |
+| d106 | Sing a full carol chorus like the closing act of an awards night. | A voice note of it for a friend is optional. And legendary. | mischief | 100 | anyone | 30 | Send the voice note (optional): “🎶 You have received a Christmas performance. No refunds.” |
 | d107 | Act out your friend group planning a trip that never happens. |  | friendship | 100 | anyone | 45 |  |
 | d108 | Accept the award for "Most Unserious Person of the Year". | Thank your enemies too. | performance | 100 | anyone | 45 |  |
 | d109 | Run a campaign speech for yourself as President of December. | Three promises. At least one impossible. | creativity | 100 | anyone | 45 |  |
-| d110 | Talk in slow motion for the next 30 seconds. |  | mischief | 100 | anyone | 30 |  |
 | d111 | Write a heartfelt message to someone you have not spoken to in a while. | Read it out. Sending is optional, but brave. | kindness | 100 | anyone | 60 | Send the message (optional): “Hey, it has been too long. I was thinking about you this December and wanted to say hi. 💛” |
 | d112 | Name the friend you would call at 3am and tell them why, out loud. |  | friendship | 100 | anyone | 45 | Tell them on WhatsApp (optional): “You are my 3am friend. I was dared to tell you. Merry Christmas.” |
 | d113 | Do a one-minute stand-up set about December in Lagos. |  | performance | 100 | anyone | 60 |  |
@@ -164,7 +164,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d045 | Cast everyone here in a family Christmas play. | Every role needs one line of description. | family | 50 | 3+ players | 40 |  |
 | d046 | Start a slow clap and get everyone to join without explaining why. |  | mischief | 50 | 3+ players | 30 |  |
 
-### Spicy (41)
+### Spicy (43)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
@@ -184,7 +184,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d066 | Name three people you owe a thank-you and say it as if they are here. |  | kindness | 75 | anyone | 30 |  |
 | d067 | Do an impression of the relative who gives a speech at every family event. | Keep it loving. Start with "I will not take much of your time". | family | 75 | anyone | 45 |  |
 | d068 | Make your most dramatic slow-motion entrance into the room. |  | performance | 75 | anyone | 20 |  |
-| d069 | Say "It is done" in your most mysterious voice. Explain nothing. | Nobody gets to ask what is done. | mischief | 75 | anyone | 20 | Send it to a willing friend (optional): “It is done.” |
+| d069 | Say "It is done" in your most mysterious voice. Explain nothing. | Nobody gets to ask what is done. | mischief | 75 | anyone | 20 | Send it to a willing friend (optional): “It is done. (The jollof plan, obviously 🎄)” |
 | d070 | Name the friend most likely to be late to a December party, and why. | Lovingly. They will hear about this. | friendship | 75 | anyone | 30 |  |
 | d071 | Rap a four-line verse about your December so far. |  | performance | 75 | anyone | 45 |  |
 | d072 | Describe yourself the way a Lagos estate agent would advertise a house. | "Spacious personality, constant light, close to the shops." | creativity | 75 | anyone | 30 |  |
@@ -209,24 +209,24 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d091 | Get everyone to do a wave around the room without saying a word. |  | mischief | 75 | 3+ players | 30 |  |
 | d092 | Hold a fake press conference about your December plans. | Everyone else is the press. Answer every question. | mischief | 75 | 3+ players | 45 |  |
 | d093 | Rank everyone by who would survive longest in Lagos traffic, and defend it. |  | friendship | 75 | 3+ players | 45 |  |
+| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 75 | anyone | 30 |  |
+| d110 | Talk in slow motion for the next 30 seconds. |  | mischief | 75 | anyone | 30 |  |
 
-### Chaos (32)
+### Chaos (30)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
 | d098 | Narrate the trailer for your December plans like a Nollywood blockbuster. | "In a city where the traffic never ends…" | performance | 100 | anyone | 45 |  |
 | d099 | Perform a one-person Christmas nativity play in 60 seconds. | Every role. Including the donkey. | festive | 100 | anyone | 60 |  |
-| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 100 | anyone | 30 |  |
 | d101 | Invent a new public holiday and give the speech announcing it. |  | creativity | 100 | anyone | 60 |  |
 | d102 | Act out a whole family Christmas lunch, playing every relative. |  | family | 100 | anyone | 60 |  |
-| d103 | Say exactly why someone in your life matters to you, as a voice note. | Playing alone? Say it out loud. Sending is up to you. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
+| d103 | Say out loud exactly why someone in your life matters to you. | Then send it as a voice note, only if you want to. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
 | d104 | Perform a Christmas carol of your choice as an opera. |  | performance | 100 | anyone | 45 |  |
 | d105 | Give a passionate speech defending Christmas rice from people who say "it is just rice". |  | festive | 100 | anyone | 45 |  |
-| d106 | Sing one line of a carol into a voice note for a friend. | Sending it is optional. And legendary. | mischief | 100 | anyone | 30 | Send the voice note (optional): “🎶 You have received a Christmas performance. No refunds.” |
+| d106 | Sing a full carol chorus like the closing act of an awards night. | A voice note of it for a friend is optional. And legendary. | mischief | 100 | anyone | 30 | Send the voice note (optional): “🎶 You have received a Christmas performance. No refunds.” |
 | d107 | Act out your friend group planning a trip that never happens. |  | friendship | 100 | anyone | 45 |  |
 | d108 | Accept the award for "Most Unserious Person of the Year". | Thank your enemies too. | performance | 100 | anyone | 45 |  |
 | d109 | Run a campaign speech for yourself as President of December. | Three promises. At least one impossible. | creativity | 100 | anyone | 45 |  |
-| d110 | Talk in slow motion for the next 30 seconds. |  | mischief | 100 | anyone | 30 |  |
 | d111 | Write a heartfelt message to someone you have not spoken to in a while. | Read it out. Sending is optional, but brave. | kindness | 100 | anyone | 60 | Send the message (optional): “Hey, it has been too long. I was thinking about you this December and wanted to say hi. 💛” |
 | d112 | Name the friend you would call at 3am and tell them why, out loud. |  | friendship | 100 | anyone | 45 | Tell them on WhatsApp (optional): “You are my 3am friend. I was dared to tell you. Merry Christmas.” |
 | d113 | Do a one-minute stand-up set about December in Lagos. |  | performance | 100 | anyone | 60 |  |
@@ -236,7 +236,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d117 | Swap a hat, scarf or jacket with a willing player until your next turn. |  | mischief | 100 | 2+ players | 30 |  |
 | d118 | Host a full award ceremony for another player: intro, award name, applause. |  | kindness | 100 | 2+ players | 45 |  |
 | d119 | Tell another player one kind thing you have never said to them. |  | friendship | 100 | 2+ players | 45 |  |
-| d120 | Let another player choose an accent you must use until your next turn. |  | mischief | 100 | 2+ players | 30 |  |
+| d120 | Let another player choose an accent you must use until your next turn. | A film or cartoon accent, never a real group of people. | mischief | 100 | 2+ players | 30 |  |
 | d121 | Write and perform a four-line love poem to Christmas rice with another player. |  | creativity | 100 | 2+ players | 60 |  |
 | d122 | Conduct the group as a choir singing a carol, with dramatic hand movements. |  | festive | 100 | 3+ players | 60 |  |
 | d123 | Stage the in-laws arriving for Christmas lunch, casting the group. |  | family | 100 | 3+ players | 60 |  |
@@ -298,7 +298,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d051 | Agree on a matching couple nickname in 20 seconds. |  | couples | 50 | 2+ players | 20 |  |
 | d052 | Do your best impression of your partner getting ready to go out. | Your partner rates it out of ten. | couples | 50 | 2+ players | 30 |  |
 
-### Spicy (36)
+### Spicy (38)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
@@ -318,7 +318,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d066 | Name three people you owe a thank-you and say it as if they are here. |  | kindness | 75 | anyone | 30 |  |
 | d067 | Do an impression of the relative who gives a speech at every family event. | Keep it loving. Start with "I will not take much of your time". | family | 75 | anyone | 45 |  |
 | d068 | Make your most dramatic slow-motion entrance into the room. |  | performance | 75 | anyone | 20 |  |
-| d069 | Say "It is done" in your most mysterious voice. Explain nothing. | Nobody gets to ask what is done. | mischief | 75 | anyone | 20 | Send it to a willing friend (optional): “It is done.” |
+| d069 | Say "It is done" in your most mysterious voice. Explain nothing. | Nobody gets to ask what is done. | mischief | 75 | anyone | 20 | Send it to a willing friend (optional): “It is done. (The jollof plan, obviously 🎄)” |
 | d070 | Name the friend most likely to be late to a December party, and why. | Lovingly. They will hear about this. | friendship | 75 | anyone | 30 |  |
 | d071 | Rap a four-line verse about your December so far. |  | performance | 75 | anyone | 45 |  |
 | d072 | Describe yourself the way a Lagos estate agent would advertise a house. | "Spacious personality, constant light, close to the shops." | creativity | 75 | anyone | 30 |  |
@@ -338,24 +338,24 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d095 | Tell your partner the moment you knew they were special. |  | couples | 75 | 2+ players | 30 |  |
 | d096 | Re-enact your first date, playing both of you. |  | couples | 75 | 2+ players | 45 |  |
 | d097 | Slow dance with your partner for 30 seconds with no music. | Hum if you must. | couples | 75 | 2+ players | 30 |  |
+| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 75 | anyone | 30 |  |
+| d110 | Talk in slow motion for the next 30 seconds. |  | mischief | 75 | anyone | 30 |  |
 
-### Chaos (25)
+### Chaos (23)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
 | d098 | Narrate the trailer for your December plans like a Nollywood blockbuster. | "In a city where the traffic never ends…" | performance | 100 | anyone | 45 |  |
 | d099 | Perform a one-person Christmas nativity play in 60 seconds. | Every role. Including the donkey. | festive | 100 | anyone | 60 |  |
-| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 100 | anyone | 30 |  |
 | d101 | Invent a new public holiday and give the speech announcing it. |  | creativity | 100 | anyone | 60 |  |
 | d102 | Act out a whole family Christmas lunch, playing every relative. |  | family | 100 | anyone | 60 |  |
-| d103 | Say exactly why someone in your life matters to you, as a voice note. | Playing alone? Say it out loud. Sending is up to you. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
+| d103 | Say out loud exactly why someone in your life matters to you. | Then send it as a voice note, only if you want to. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
 | d104 | Perform a Christmas carol of your choice as an opera. |  | performance | 100 | anyone | 45 |  |
 | d105 | Give a passionate speech defending Christmas rice from people who say "it is just rice". |  | festive | 100 | anyone | 45 |  |
-| d106 | Sing one line of a carol into a voice note for a friend. | Sending it is optional. And legendary. | mischief | 100 | anyone | 30 | Send the voice note (optional): “🎶 You have received a Christmas performance. No refunds.” |
+| d106 | Sing a full carol chorus like the closing act of an awards night. | A voice note of it for a friend is optional. And legendary. | mischief | 100 | anyone | 30 | Send the voice note (optional): “🎶 You have received a Christmas performance. No refunds.” |
 | d107 | Act out your friend group planning a trip that never happens. |  | friendship | 100 | anyone | 45 |  |
 | d108 | Accept the award for "Most Unserious Person of the Year". | Thank your enemies too. | performance | 100 | anyone | 45 |  |
 | d109 | Run a campaign speech for yourself as President of December. | Three promises. At least one impossible. | creativity | 100 | anyone | 45 |  |
-| d110 | Talk in slow motion for the next 30 seconds. |  | mischief | 100 | anyone | 30 |  |
 | d111 | Write a heartfelt message to someone you have not spoken to in a while. | Read it out. Sending is optional, but brave. | kindness | 100 | anyone | 60 | Send the message (optional): “Hey, it has been too long. I was thinking about you this December and wanted to say hi. 💛” |
 | d112 | Name the friend you would call at 3am and tell them why, out loud. |  | friendship | 100 | anyone | 45 | Tell them on WhatsApp (optional): “You are my 3am friend. I was dared to tell you. Merry Christmas.” |
 | d113 | Do a one-minute stand-up set about December in Lagos. |  | performance | 100 | anyone | 60 |  |
@@ -363,7 +363,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d117 | Swap a hat, scarf or jacket with a willing player until your next turn. |  | mischief | 100 | 2+ players | 30 |  |
 | d118 | Host a full award ceremony for another player: intro, award name, applause. |  | kindness | 100 | 2+ players | 45 |  |
 | d119 | Tell another player one kind thing you have never said to them. |  | friendship | 100 | 2+ players | 45 |  |
-| d120 | Let another player choose an accent you must use until your next turn. |  | mischief | 100 | 2+ players | 30 |  |
+| d120 | Let another player choose an accent you must use until your next turn. | A film or cartoon accent, never a real group of people. | mischief | 100 | 2+ players | 30 |  |
 | d121 | Write and perform a four-line love poem to Christmas rice with another player. |  | creativity | 100 | 2+ players | 60 |  |
 | d130 | Tell your love story as a Nollywood trailer in 60 seconds. |  | couples | 100 | 2+ players | 60 |  |
 | d131 | Make up a love song for your partner on the spot and perform it. |  | couples | 100 | 2+ players | 45 |  |
@@ -418,7 +418,7 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d045 | Cast everyone here in a family Christmas play. | Every role needs one line of description. | family | 50 | 3+ players | 40 |  |
 | d046 | Start a slow clap and get everyone to join without explaining why. |  | mischief | 50 | 3+ players | 30 |  |
 
-### Spicy (28)
+### Spicy (29)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
@@ -450,17 +450,17 @@ WhatsApp extras are optional: the app only opens WhatsApp with the message ready
 | d089 | Give each player a superlative, like "most likely to finish the rice". |  | friendship | 75 | 3+ players | 45 |  |
 | d090 | Chair a 30-second family meeting about who finished the chin chin. |  | family | 75 | 3+ players | 45 |  |
 | d091 | Get everyone to do a wave around the room without saying a word. |  | mischief | 75 | 3+ players | 30 |  |
+| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 75 | anyone | 30 |  |
 
-### Chaos (16)
+### Chaos (15)
 
 | Id | Dare | Instructions | Category | Points | Who | Seconds | WhatsApp extra |
 |---|---|---|---|---|---|---|---|
 | d098 | Narrate the trailer for your December plans like a Nollywood blockbuster. | "In a city where the traffic never ends…" | performance | 100 | anyone | 45 |  |
 | d099 | Perform a one-person Christmas nativity play in 60 seconds. | Every role. Including the donkey. | festive | 100 | anyone | 60 |  |
-| d100 | Fake-cry dramatically about December ending for ten seconds. |  | mischief | 100 | anyone | 30 |  |
 | d101 | Invent a new public holiday and give the speech announcing it. |  | creativity | 100 | anyone | 60 |  |
 | d102 | Act out a whole family Christmas lunch, playing every relative. |  | family | 100 | anyone | 60 |  |
-| d103 | Say exactly why someone in your life matters to you, as a voice note. | Playing alone? Say it out loud. Sending is up to you. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
+| d103 | Say out loud exactly why someone in your life matters to you. | Then send it as a voice note, only if you want to. | kindness | 100 | anyone | 45 | Send the voice note (optional): “I was dared to tell you why you matter to me. Listen to the voice note. 💛” |
 | d104 | Perform a Christmas carol of your choice as an opera. |  | performance | 100 | anyone | 45 |  |
 | d105 | Give a passionate speech defending Christmas rice from people who say "it is just rice". |  | festive | 100 | anyone | 45 |  |
 | d114 | Re-enact your parents reading your school report card. | Play both parents. And yourself, aged ten. | family | 100 | anyone | 60 |  |

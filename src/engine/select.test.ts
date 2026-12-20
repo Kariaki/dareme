@@ -54,6 +54,16 @@ describe('pickDare', () => {
     expect(tally.chill).toBeGreaterThan(0);
   });
 
+  it('chaos difficulty leans hardest in every mode (review I-2)', () => {
+    const sizes: Record<Mode, number> = { solo: 1, family: 1, couples: 2, friends: 4 };
+    for (const mode of MODES) {
+      const tally: Record<Difficulty, number> = { chill: 0, spicy: 0, chaos: 0 };
+      for (let seed = 1; seed <= 3000; seed++) tally[byId.get(pickDare(setup(mode, 'chaos', sizes[mode], seed), 'p0', DARES).dareId)!.difficulty]++;
+      expect(tally.chaos, `${mode} ${JSON.stringify(tally)}`).toBeGreaterThan(tally.spicy);
+      expect(tally.spicy, `${mode} ${JSON.stringify(tally)}`).toBeGreaterThan(tally.chill);
+    }
+  });
+
   it('spicy pool never serves chaos and chill pool serves only chill', () => {
     for (let seed = 1; seed <= 300; seed++) {
       expect(byId.get(pickDare(setup('friends', 'spicy', 4, seed), 'p0', DARES).dareId)!.difficulty).not.toBe('chaos');

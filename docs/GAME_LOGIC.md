@@ -54,16 +54,18 @@ No deductions, ever. A completed dare adds 1 to the current streak; a skip or ti
 
 1. **Eligible:** the dare's `modes` include the game mode, its `minPlayers` is at most the number of active players, and its difficulty is in the pool:
 
-   | Game difficulty | Pool | Weights |
+   | Game difficulty | Pool | Target share of picks |
    |---|---|---|
-   | Chill | chill | chill 1 |
-   | Spicy | chill + spicy | chill 1, spicy 2 |
-   | Chaos | chill + spicy + chaos | chill 1, spicy 2, chaos 3 |
+   | Chill | chill | chill 100% |
+   | Spicy | chill + spicy | chill 1/3, spicy 2/3 |
+   | Chaos | chill + spicy + chaos | chill 1/6, spicy 2/6, chaos 3/6 |
+
+   Each dare's weight is its difficulty's share divided by the number of eligible dares of that difficulty, so the lean holds even where the deck has fewer chaos dares (family games).
 
    If nothing is eligible, difficulty is relaxed. Mode never is: a family game only ever gets family-safe dares.
 2. **No repeats:** prefer dares nobody has had this game; then dares this player hasn't had; then anything but this player's last dare.
 3. **Category spacing:** avoid the category of the previous turn (any player) when another category is available.
-4. **Weighted pick** using the weights above, driven only by `state.rng`.
+4. **Weighted pick** using the shares above, driven only by `state.rng`.
 
 Deck coverage (from `docs/DARES_REVIEW.md`): every mode and difficulty pool has at least 25 eligible dares at its smallest table size, so a 20-round game never repeats a dare for the same player.
 
@@ -78,7 +80,7 @@ Rates, not counts, so a 5-dare game and a 20-dare game with the same choices get
 | 1 | Warming Up | resolved < 5 |
 | 2 | Fearless Legend | every resolved dare completed |
 | 3 | Professional Chicken | completion rate < 0.30 |
-| 4 | Minister of Excuses | skip rate ≥ 0.40, or 2+ abandoned dares |
+| 4 | Minister of Excuses | skip rate ≥ 0.40, or abandoned dares ≥ 20% of resolved |
 | 5 | The Christmas Menace | chaos ≥ 50% of C, or spicy + chaos ≥ 70% of C with at least 1 mischief dare |
 | 6 | Main Character of the Season | performance + creativity ≥ 45% of C |
 | 7 | Group Chat Villain | mischief + friendship ≥ 45% of C |
@@ -87,7 +89,7 @@ Rates, not counts, so a 5-dare game and a 20-dare game with the same choices get
 
 The thresholds live in `PERSONA_RULES` (`src/engine/persona.ts`).
 
-**Spread check** (test `persona spread over random play`): 2,000 seeded solo games, each with a random completion chance between 10% and 100%, random rounds and difficulty. Every persona appears and none goes over 45%. Current result: Minister 40%, Chicken 22%, Legend 11%, Menace 8%, Santa 8%, Champion 6%, Main Character 4%, Group Chat Villain 0.7%. The Villain is rare in solo because only about a quarter of solo dares are mischief or friendship; group dares lean that way, so it comes up more in rooms. Real players complete more dares than this model assumes, which shifts results away from Minister and Chicken.
+**Spread check** (test `persona spread over random play`): 2,000 seeded solo games, each with a random completion chance between 10% and 100%, random rounds and difficulty. Every persona appears and none goes over 45%. Current result: Minister 40%, Chicken 22%, Menace 12%, Legend 11%, Santa 6.5%, Champion 6%, Main Character 3%, Group Chat Villain 0.4%. The Villain is rare in solo because only about a quarter of solo dares are mischief or friendship; group dares lean that way, so it comes up more in rooms. Real players complete more dares than this model assumes, which shifts results away from Minister and Chicken.
 
 ## Ranks
 

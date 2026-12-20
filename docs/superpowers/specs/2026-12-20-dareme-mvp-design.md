@@ -87,7 +87,7 @@ Insert into the `events` table: event name, anonymous session id, room/session i
 ## 6. Game rules
 
 - **Points:** Chill 50, Spicy 75, Chaos 100. Skip or time-out 0. No deductions.
-- **Room difficulty** sets the pool: Chill = chill dares only; Spicy = chill + spicy; Chaos = all three, weighted towards chaos.
+- **Room difficulty** sets the pool: Chill = chill dares only; Spicy = chill + spicy; Chaos = all three, weighted towards chaos (target shares 1/6 chill, 2/6 spicy, 3/6 chaos, whatever the deck's mix).
 - **Where each mode runs:** **Friends** = rooms only (2–10 players). **Solo** = one phone. **Couples** = a room capped at exactly 2 players, each on their own phone. **Family** = either a room or solo.
 - **Mode** filters by the dare's `modes` tag: family uses only the family-safe pool; couples uses couples + general dares fit for two.
 - **Rounds:** 5, 10 or 20. Solo = that many dares. Multiplayer = each connected player gets one turn per round.
@@ -104,7 +104,7 @@ Inputs per player: dares presented, accepted, completed, skipped, accepted-but-n
 - Otherwise check in this fixed priority order; the first match wins (that is also the tie-break):
   1. **Fearless Legend:** completed every dare, at least 5, no skips or time-outs.
   2. **Professional Chicken:** completion rate below 30%.
-  3. **Minister of Excuses:** skip rate at least 40%, or at least 2 accepted-but-not-completed.
+  3. **Minister of Excuses:** skip rate at least 40%, or at least 20% of resolved dares accepted-but-not-completed (a rate, so game length doesn't matter; changed from "at least 2" after the Track 1 review).
   4. **Christmas Menace:** at least 50% of completed dares were Chaos, or Spicy + Chaos at least 70% with mischief among them.
   5. **Main Character of the Season:** performance + creativity at least 45% of completed.
   6. **Group Chat Villain:** mischief + friendship at least 45% of completed.

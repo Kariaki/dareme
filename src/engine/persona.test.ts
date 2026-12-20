@@ -29,8 +29,9 @@ describe('choosePersona', () => {
   it('minister of excuses at 40% skips or two abandoned', () => {
     expect(choosePersona(fixture({ completed: 60, skipped: 40, cat: { festive: 15, kindness: 15, performance: 15, mischief: 15 } }))).toBe('minister_of_excuses');
     expect(choosePersona(fixture({ completed: 61, skipped: 39, cat: { festive: 16, kindness: 15, performance: 15, mischief: 15 } }))).not.toBe('minister_of_excuses');
-    expect(choosePersona(fixture({ completed: 20, skipped: 2, abandoned: 2, cat: flat, diff: flatDiff }))).toBe('minister_of_excuses');
-    expect(choosePersona(fixture({ completed: 20, skipped: 2, abandoned: 1, cat: flat, diff: flatDiff }))).not.toBe('minister_of_excuses');
+    // abandoned is a rate too: 20% of resolved dares accepted then dropped
+    expect(choosePersona(fixture({ completed: 16, skipped: 4, abandoned: 4, cat: flat, diff: flatDiff }))).toBe('minister_of_excuses');
+    expect(choosePersona(fixture({ completed: 17, skipped: 3, abandoned: 3, cat: flat, diff: flatDiff }))).not.toBe('minister_of_excuses');
   });
 
   it('timed-out dares count as skips for the minister', () => {
@@ -78,6 +79,15 @@ describe('choosePersona', () => {
     expect(choosePersona(fixture({ completed: 1, skipped: 9, abandoned: 3 }))).toBe('professional_chicken');
     // matches main character and villain equally
     expect(choosePersona(fixture({ completed: 20, skipped: 1, cat: { performance: 9, mischief: 9, kindness: 2 }, diff: flatDiff }))).toBe('main_character');
+  });
+
+  it('a near-perfect player is never the minister (review I-1)', () => {
+    expect(choosePersona(fixture({ completed: 20, skipped: 2, abandoned: 2, cat: flat, diff: flatDiff }))).toBe('detty_champion');
+  });
+
+  it('abandoned rule gives the same persona at any length', () => {
+    expect(choosePersona(fixture({ completed: 4, skipped: 1, abandoned: 1, cat: { festive: 2, mischief: 2 } }))).toBe('minister_of_excuses');
+    expect(choosePersona(fixture({ completed: 16, skipped: 4, abandoned: 4, cat: { festive: 8, mischief: 8 } }))).toBe('minister_of_excuses');
   });
 
   it('persona depends on rates not length', () => {

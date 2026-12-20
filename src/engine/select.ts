@@ -16,7 +16,11 @@ export function eligibleDares(state: GameState, dares: Dare[]): Dare[] {
   );
 }
 
-/** Pick weights by difficulty pool: harder settings lean towards harder dares. */
+/**
+ * Target share of picks per difficulty in each pool: harder settings lean towards harder dares.
+ * Each dare's weight is its difficulty's share divided by how many eligible dares have that
+ * difficulty, so the lean holds whatever the deck's mix is (Chaos: 1/6 chill, 2/6 spicy, 3/6 chaos).
+ */
 const WEIGHTS: Record<Difficulty, Record<Difficulty, number>> = {
   chill: { chill: 1, spicy: 0, chaos: 0 },
   spicy: { chill: 1, spicy: 2, chaos: 0 },
@@ -53,8 +57,10 @@ export function pickDare(state: GameState, playerId: string, dares: Dare[]): { d
   const candidates = spaced.length ? spaced : fresh;
 
   const weights = WEIGHTS[state.config.difficulty];
+  const perDifficulty = new Map<Difficulty, number>();
+  for (const d of base) perDifficulty.set(d.difficulty, (perDifficulty.get(d.difficulty) ?? 0) + 1);
   // A dare outside the pool (difficulty relaxed) still needs a chance to be picked.
-  const weightOf = (d: Dare) => weights[d.difficulty] || 1;
+  const weightOf = (d: Dare) => (weights[d.difficulty] || 1) / perDifficulty.get(d.difficulty)!;
   const total = candidates.reduce((sum, d) => sum + weightOf(d), 0);
   const { value, rng } = nextRng(state.rng);
   let target = value * total;
