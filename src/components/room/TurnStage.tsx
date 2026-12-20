@@ -37,12 +37,16 @@ function Countdown({ seconds, startedAt, onDone }: { seconds: number; startedAt:
 
 export function TurnStage({ state, meId, dares, onAction, onHostSkip, pending, stalled }: TurnStageProps) {
   const turn = currentTurn(state);
-  // Disable after the first tap until the state changes (no double submits).
-  const [tappedAt, setTappedAt] = useState<number | null>(null);
-  const locked = pending || tappedAt === state.updatedAt;
+  // A tap locks synchronously (no double submits); the lock lifts when the request ends or the
+  // state moves on, so a send that failed can be tapped again.
+  const tapLock = useRef(false);
+  useEffect(() => {
+    tapLock.current = false;
+  }, [pending, state.updatedAt]);
+  const locked = Boolean(pending);
   const tap = (fn: () => void) => () => {
-    if (locked) return;
-    setTappedAt(state.updatedAt);
+    if (locked || tapLock.current) return;
+    tapLock.current = true;
     fn();
   };
   if (!turn) return null;

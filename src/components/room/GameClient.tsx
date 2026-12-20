@@ -41,6 +41,7 @@ export function GameClient({ code }: { code: string }) {
   const { state, meId } = room;
   if (!state || !meId) return <Loading />;
 
+  if (status === 'expired') return <RoomError kind="expired" />;
   if (status === 'completed') {
     return (
       <Screen tone="violet" className="justify-center gap-6">
@@ -76,7 +77,9 @@ export function GameClient({ code }: { code: string }) {
         <Scoreboard state={state} />
       </details>
       {room.actionError && room.actionError !== 'stale_turn' && (
-        <p role="status" className="text-sm text-yellow">That didn&apos;t go through. The room has the latest moves now.</p>
+        <p role="status" className="text-sm text-yellow">
+          {room.actionError === 'offline' ? "Didn't send. Tap again." : "That didn't go through. Try again."}
+        </p>
       )}
     </Screen>
   );

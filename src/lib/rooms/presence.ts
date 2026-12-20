@@ -26,7 +26,12 @@ export function reconcilePresence(state: GameState, lastSeen: Record<string, num
   }
 
   const hostSeen = lastSeen[state.hostId];
-  if (hostSeen !== undefined && now - hostSeen > HOST_ABSENT_MS) {
+  const turn = state.status === 'in_progress' ? state.turns.at(-1) : undefined;
+  // A host away doing their own dare (e.g. in WhatsApp) has dropped the connection, not left.
+  const hostOnOwnDare =
+    turn?.playerId === state.hostId && (turn.status === 'revealed' || turn.status === 'accepted') &&
+    turn.revealedAt !== null && now - turn.revealedAt <= GRACE_MS;
+  if (hostSeen !== undefined && now - hostSeen > HOST_ABSENT_MS && !hostOnOwnDare) {
     const next = state.players
       .filter((p) => !p.left && p.id !== state.hostId && connectedAfter.get(p.id))
       .filter((p) => lastSeen[p.id] !== undefined && now - lastSeen[p.id] <= HOST_ABSENT_MS)
@@ -45,7 +50,7 @@ export async function heartbeat(repo: RoomRepo, input: { code: string; ownerId: 
   await repo.touch(rec.roomId, playerId, now);
   const seen = await repo.lastSeen(rec.roomId);
   if (reconcilePresence(rec.state, seen, now).length === 0) return { ok: true, state: rec.state, version: rec.version };
-  return mutate(repo, input.code, now, (fresh) => reconcilePresence(fresh.state, seen, now));
+  return mutate(repo, input.code, now, (fresh) => reconcilePresence(fresh.state, seen, now), { keepUpdatedAt: true });
 }
 
 export { idleSkipMs, isStalled } from './stall';

@@ -40,6 +40,7 @@ export async function mutate(
   code: string,
   now: number,
   plan: (rec: RoomRecord) => Promise<Action[] | { error: RoomError }> | Action[] | { error: RoomError },
+  opts: { keepUpdatedAt?: boolean } = {},
 ): Promise<ActResult> {
   for (let i = 0; i < CAS_TRIES; i++) {
     const rec = await getRoom(repo, code, now);
@@ -53,6 +54,8 @@ export async function mutate(
       if (!res.ok) return { ok: false, error: res.error };
       state = res.state;
     }
+    // Presence bookkeeping is not a game move: keep updatedAt so idle/stall clocks aren't reset.
+    if (opts.keepUpdatedAt) state = { ...state, updatedAt: rec.state.updatedAt };
     const saved = await repo.saveState(rec.sessionId, state, rec.version);
     if (saved.ok) {
       if (state.status === 'completed' && rec.state.status !== 'completed') {

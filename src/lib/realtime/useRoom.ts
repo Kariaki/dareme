@@ -10,7 +10,7 @@ import { isStalled } from '@/lib/rooms/stall';
 export const POLL_MS = 10_000;
 export const HEARTBEAT_MS = 20_000;
 
-export type UseRoomError = RoomError | 'offline';
+export type UseRoomError = RoomError | 'offline' | 'unknown';
 export interface JoinInfo { canJoin: boolean; reason?: 'room_full' | 'in_progress'; name: string; mode: Mode; playerCount: number }
 
 export interface UseRoom {
@@ -90,9 +90,12 @@ export function useRoom(code: string): UseRoom {
       setJoinInfo(undefined);
       return;
     }
+    const authoritative = typeof body.error === 'string' && [403, 404, 410].includes(res.status);
+    // Mid-game, a 5xx / 401 / HTML error page is a hiccup: keep the room on screen and retry later.
+    if (snapRef.current && !authoritative) return;
     memberRef.current = false;
     setStatus('error');
-    setError((body.error as RoomError) ?? 'not_found');
+    setError(authoritative ? (body.error as RoomError) : 'unknown');
     if (res.status === 403 && 'canJoin' in body) setJoinInfo(body as unknown as JoinInfo);
   }, [code, apply]);
 
@@ -129,13 +132,16 @@ export function useRoom(code: string): UseRoom {
         },
       )
       .subscribe((s: string) => {
-        channelUp.current = s === 'SUBSCRIBED';
+        const up = s === 'SUBSCRIBED';
+        // Catch anything that changed while the channel was (re)connecting.
+        if (up && !channelUp.current) void refetch();
+        channelUp.current = up;
       });
     return () => {
       channelUp.current = false;
       void supabase.removeChannel(channel);
     };
-  }, [sessionId, apply]);
+  }, [sessionId, apply, refetch]);
 
   // Polling fallback while the channel is down.
   useEffect(() => {

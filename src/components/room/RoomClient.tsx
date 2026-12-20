@@ -57,6 +57,7 @@ export function RoomClient({ code }: { code: string }) {
     }
     return <RoomError kind={errorKind(room.error)} onRetry={() => void room.refetch()} />;
   }
+  if (status === 'expired') return <RoomError kind="expired" />;
   if (!room.state || !room.meId || status !== 'waiting') return <Loading />;
   return (
     <Screen tone="pine">

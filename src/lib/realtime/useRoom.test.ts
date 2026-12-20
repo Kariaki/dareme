@@ -85,19 +85,22 @@ it('falls back to polling when channel is down', async () => {
   await flush();
   expect(gets()).toHaveLength(1);
   act(() => rt.statusCb?.('SUBSCRIBED'));
+  await flush();
+  expect(gets()).toHaveLength(2); // one catch-up fetch on subscribe
   await flush(10_000);
-  expect(gets()).toHaveLength(1); // live channel: no polling
+  expect(gets()).toHaveLength(2); // live channel: no polling
   act(() => rt.statusCb?.('CHANNEL_ERROR'));
   await flush(10_000);
-  expect(gets()).toHaveLength(2);
-  await flush(10_000);
   expect(gets()).toHaveLength(3);
+  await flush(10_000);
+  expect(gets()).toHaveLength(4);
 });
 
 it('refetches when tab becomes visible', async () => {
   renderHook(() => useRoom('ABCDEF'));
   await flush();
   act(() => rt.statusCb?.('SUBSCRIBED'));
+  await flush();
   const before = gets().length;
   Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
   await act(async () => {
@@ -153,4 +156,52 @@ it('reports expired and not-found rooms', async () => {
   const { result } = renderHook(() => useRoom('ABCDEF'));
   await flush();
   expect(result.current.error).toBe('expired');
+});
+
+it('a transient server error mid-game keeps the room on screen and keeps heartbeating', async () => {
+  const { result } = renderHook(() => useRoom('ABCDEF'));
+  await flush();
+  act(() => rt.statusCb?.('CHANNEL_ERROR'));
+  fetchMock.mockImplementationOnce(async () => new Response('<html>Bad gateway</html>', { status: 502 }));
+  await flush(10_000); // poll hits the 502
+  expect(result.current.status).toBe('ready');
+  expect(result.current.state?.id).toBe('sess-1');
+  fetchMock.mockImplementationOnce(async () => json({ error: 'no_session' }, 401));
+  await flush(10_000);
+  expect(result.current.status).toBe('ready');
+  const beats = () => fetchMock.mock.calls.filter(([url]) => String(url).endsWith('/heartbeat')).length;
+  const before = beats();
+  await flush(20_000);
+  expect(beats()).toBeGreaterThan(before);
+});
+
+it('an unexplained first-load failure is unknown (retryable), not not_found', async () => {
+  fetchMock.mockImplementation(async () => new Response('oops', { status: 500 }));
+  const { result } = renderHook(() => useRoom('ABCDEF'));
+  await flush();
+  expect(result.current.status).toBe('error');
+  expect(result.current.error).toBe('unknown');
+});
+
+it('an expired room seen mid-game becomes an expired error', async () => {
+  const { result } = renderHook(() => useRoom('ABCDEF'));
+  await flush();
+  act(() => rt.statusCb?.('CHANNEL_ERROR'));
+  fetchMock.mockImplementation(async () => json({ error: 'expired' }, 410));
+  await flush(10_000);
+  expect(result.current.status).toBe('error');
+  expect(result.current.error).toBe('expired');
+});
+
+it('refetches when the channel (re)subscribes, to catch changes missed while connecting', async () => {
+  renderHook(() => useRoom('ABCDEF'));
+  await flush();
+  expect(gets()).toHaveLength(1);
+  act(() => rt.statusCb?.('SUBSCRIBED'));
+  await flush();
+  expect(gets()).toHaveLength(2);
+  act(() => rt.statusCb?.('CHANNEL_ERROR'));
+  act(() => rt.statusCb?.('SUBSCRIBED'));
+  await flush();
+  expect(gets()).toHaveLength(3);
 });
