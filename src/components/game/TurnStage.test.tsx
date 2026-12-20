@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { it, expect, vi, afterEach } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act as actRTL, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { applyAction, createGame, currentTurn, POINTS } from '@/engine';
 import { DARES } from '@/content/dares';
 import type { Action, GameState } from '@/engine/types';
@@ -103,4 +103,42 @@ it('pending disables the action buttons', () => {
   const s = act(solo(), 'REVEAL');
   render(<TurnStage state={s} meId="me" dares={DARES} onAction={() => {}} pending />);
   expect(screen.getByRole('button', { name: /do it/i })).toBeDisabled();
+});
+
+it('buttons unlock when a pending action fails and state does not change', () => {
+  const accepted = act(act(solo(), 'REVEAL'), 'ACCEPT');
+  const onAction = vi.fn();
+  const { rerender } = render(<TurnStage state={accepted} meId="me" dares={DARES} onAction={onAction} />);
+  fireEvent.click(screen.getByRole('button', { name: /done/i }));
+  rerender(<TurnStage state={accepted} meId="me" dares={DARES} onAction={onAction} pending />);
+  rerender(<TurnStage state={accepted} meId="me" dares={DARES} onAction={onAction} pending={false} />);
+  expect(screen.getByRole('button', { name: /done/i })).toBeEnabled();
+  fireEvent.click(screen.getByRole('button', { name: /done/i }));
+  expect(onAction).toHaveBeenCalledTimes(2);
+});
+
+it('buttons unlock after a while when nothing changes (no pending signal)', () => {
+  vi.useFakeTimers();
+  try {
+    const accepted = act(act(solo(), 'REVEAL'), 'ACCEPT');
+    const onAction = vi.fn();
+    render(<TurnStage state={accepted} meId="me" dares={DARES} onAction={onAction} />);
+    fireEvent.click(screen.getByRole('button', { name: /done/i }));
+    expect(screen.getByRole('button', { name: /done/i })).toBeDisabled();
+    actRTL(() => { vi.advanceTimersByTime(5000); });
+    expect(screen.getByRole('button', { name: /done/i })).toBeEnabled();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+it('two taps in the same event loop tick still score once', () => {
+  const accepted = act(act(solo(), 'REVEAL'), 'ACCEPT');
+  const onAction = vi.fn();
+  render(<TurnStage state={accepted} meId="me" dares={DARES} onAction={onAction} />);
+  const done = screen.getByRole('button', { name: /done/i });
+  // Native clicks dispatched back to back, without React re-rendering between them.
+  done.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  done.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  expect(onAction).toHaveBeenCalledTimes(1);
 });

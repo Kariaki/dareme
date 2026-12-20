@@ -123,4 +123,38 @@ test.describe('small screen', () => {
     const width = await page.evaluate(() => document.documentElement.scrollWidth);
     expect(width).toBeLessThanOrEqual(320);
   });
+
+  test('persona slide fits small screen', async ({ page }) => {
+    await startSolo(page, 'WWWWWWWWWWWWWWWWWWWW');
+    for (let i = 0; i < 5; i++) await playRound(page, i % 2 ? 'skip' : 'complete');
+    const heading = await personaHeading(page);
+    await page.waitForTimeout(2000); // let the reveal animation settle
+    const description = heading.locator('xpath=following-sibling::p').last();
+    await expect(description).toBeVisible();
+    const box = await description.boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(568);
+  });
+
+  test('longest persona title fits small screen', async ({ page }) => {
+    const stats = {
+      presented: 20, accepted: 20, completed: 19, skipped: 1, timedOut: 0, abandoned: 0, resolved: 20,
+      completionRate: 0.95, skipRate: 0.05,
+      completedByCategory: { performance: 10, festive: 2, friendship: 2, mischief: 1, creativity: 4, kindness: 0, couples: 0, family: 0 },
+      completedByDifficulty: { chill: 5, spicy: 7, chaos: 7 },
+      longestStreak: 14, points: 1625, rank: null, playerCount: 1, favouriteCategory: 'performance',
+    };
+    const bundle = {
+      sessionId: 'e2e-main', mode: 'solo', config: { mode: 'solo', difficulty: 'chaos', rounds: 20, timer: false }, meId: 'me', finishedAt: 1,
+      results: [{ playerId: 'me', nickname: 'WWWWWWWWWWWWWWWWWWWW', avatar: 'crown', personaId: 'main_character', stats }],
+    };
+    await page.goto('/');
+    await page.evaluate((b) => localStorage.setItem(`dareme:results:${b.sessionId}`, JSON.stringify(b)), bundle);
+    await page.goto(`/results/${bundle.sessionId}`);
+    const heading = await personaHeading(page);
+    await expect(heading).toHaveText('Main Character of the Season');
+    await page.waitForTimeout(2000);
+    const description = heading.locator('xpath=following-sibling::p').last();
+    const box = await description.boundingBox();
+    expect(box!.y + box!.height).toBeLessThanOrEqual(568);
+  });
 });

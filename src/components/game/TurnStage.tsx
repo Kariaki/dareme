@@ -24,7 +24,7 @@ export interface TurnStageProps {
 /** The screen for the current turn. Shared by solo (local state) and rooms (server state). */
 export function TurnStage({ state, meId, dares, onAction, onHostSkip, pending, stalled, exitHref }: TurnStageProps) {
   const turn = currentTurn(state);
-  const { locked, guard } = useTapGuard(turn ? `${turn.id}:${turn.status}` : 'none');
+  const { locked, guard } = useTapGuard(turn ? `${turn.id}:${turn.status}` : 'none', pending);
   if (!turn) return null;
 
   const disabled = pending || locked;

@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { use, useCallback, useState } from 'react';
+import { use, useCallback, useEffect, useState } from 'react';
 import { Screen } from '@/components/ui/Screen';
 import { buttonClasses } from '@/components/ui/Button';
 import { useSoloGame } from '@/lib/solo/useSoloGame';
@@ -24,7 +23,6 @@ function introSeen(id: string): boolean {
 export function SoloGame({ params }: { params: Promise<{ sessionId: string }> }) {
   const { sessionId: id } = use(params);
   const { state, status, act } = useSoloGame(id);
-  const router = useRouter();
   const [introDone, setIntroDone] = useState(false);
   const [recapHere, setRecapHere] = useState(false);
 
@@ -37,15 +35,22 @@ export function SoloGame({ params }: { params: Promise<{ sessionId: string }> })
     setIntroDone(true);
   }, [id]);
 
+  // Always show the recap right here: the results are on this phone, and fetching the results
+  // route can hang on weak data even when the phone says it is online. The URL still moves to
+  // /results/{id}, so a refresh or a shared link opens the real results page.
   const toResults = useCallback(() => {
-    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      // Offline: the results page can't be fetched, but the results are on this phone. Show them here.
-      window.history.pushState(null, '', `/results/${id}`);
-      setRecapHere(true);
-    } else {
-      router.push(`/results/${id}`);
-    }
-  }, [id, router]);
+    window.history.pushState(null, '', `/results/${id}`);
+    setRecapHere(true);
+  }, [id]);
+
+  useEffect(() => {
+    if (!recapHere) return;
+    const onPop = () => {
+      if (!window.location.pathname.startsWith('/results/')) setRecapHere(false);
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, [recapHere]);
 
   if (status === 'loading') return <Screen tone="ink"><span className="sr-only">Loading your game</span></Screen>;
 
