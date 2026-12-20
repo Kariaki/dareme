@@ -10,7 +10,7 @@
 
 **Spec:** design doc §5.2–5.4, §6, §12; master spec §9 (screens 04–06, 11), §15, §16, §21. Contracts: `00-foundation.md` Global Constraints, Task 2–6 interfaces; `TurnStage` from `02-solo-recap.md` Task 3.
 
-**Owns:** `src/lib/rooms/**`, `src/lib/realtime/**`, `src/lib/auth/**`, `src/app/api/rooms/**`, `src/app/api/results/**`, `src/app/room/**`, `src/components/room/**`, `scripts/load-rooms.ts`, `e2e/rooms.spec.ts`, `docs/DATABASE.md`. Further migrations go in `supabase/migrations/0002_*.sql` and later (never edit `0001`).
+**Owns:** `src/lib/rooms/**`, `src/lib/realtime/**`, `src/lib/auth/**`, `src/app/api/rooms/**`, `src/app/api/results/**`, `src/app/room/**`, `src/components/room/**`, `scripts/load-rooms.ts`, `e2e/rooms.spec.ts`, `docs/DATABASE.md`. Further migrations go in new timestamped files in `supabase/migrations/` (never edit `20261220000001_init.sql`).
 
 ## Review Focus
 1. Two phones tap "Done" for the same turn at the same moment → one score, the other gets the fresh state. (Task 2 test `concurrent completes score once`.)
@@ -53,7 +53,7 @@ export type RoomError = 'not_found' | 'expired' | 'room_full' | 'in_progress' | 
 - `generateCode(random: () => number): string`: 6 chars from `CODE_ALPHABET`.
 - `createRoom(repo, input: { ownerId; name; config: GameConfig; nickname; avatar }, now): Promise<{ code: string; playerId: string }>`: retries up to 5 times on `code_taken`; room name sanitised like nicknames (max 30); `config.mode` must not be `solo`.
 - `joinRoom(repo, input: { code; ownerId; nickname; avatar }, now): Promise<{ playerId: string } | { error: RoomError }>`: an owner who already has a player in the room just reconnects (allowed in any status except `expired`); a new player only while `waiting`, otherwise `in_progress`.
-- `act(repo, input: { code; ownerId; action: { type: Exclude<Action['type'], 'JOIN' | 'EXPIRE' | 'SET_CONNECTED'>; turnId?: string; to?: string } }, now): Promise<{ ok: true; state: GameState; version: number } | { ok: false; error: RoomError }>`: the server sets `by` from the caller's player id (client-sent `by` is ignored); on `conflict` it reloads and re-applies, up to 3 tries; after success it calls `recordTurnsAndResults`.
+- `act(repo, input: { code; ownerId; action: { type: ClientActionType; turnId?: string } }, now): Promise<{ ok: true; state: GameState; version: number } | { ok: false; error: RoomError }>`: the server sets `by` from the caller's player id (client-sent `by` is ignored); on `conflict` it reloads and re-applies, up to 3 tries; after success it calls `recordTurnsAndResults`.
 - Expiry: any `getByCode` hit past `expiresAt` applies `EXPIRE` before returning.
 
 - [ ] **Step 1: Failing tests (MemoryRoomRepo):** `creates room with unique code` (forced collision retried); `join errors` (unknown code → `not_found`; expired → `expired`; 11th player → `room_full`; new player after start → `in_progress`; returning owner after start → ok); `server sets by from caller` (action claiming another player's id still acts as the caller); `concurrent completes score once` (two `act` COMPLETE calls with the same turnId via `Promise.all` → one ok, other `stale_turn`, score counted once); `records turns and results on completion`.

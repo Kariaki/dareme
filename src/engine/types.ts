@@ -62,6 +62,14 @@ export interface GameState {
   updatedAt: number;
 }
 
+/**
+ * Client-sendable (the server sets `by` from the caller, never from the body):
+ *   LEAVE, START, REVEAL, ACCEPT, COMPLETE, SKIP, TIME_UP, HOST_SKIP.
+ * SERVER-INTERNAL ONLY (no actor to authorise, so they must never be accepted from a client body):
+ *   JOIN (via the join route), SET_CONNECTED, TRANSFER_HOST (presence rules), EXPIRE.
+ */
+export type ClientActionType = 'LEAVE' | 'START' | 'REVEAL' | 'ACCEPT' | 'COMPLETE' | 'SKIP' | 'TIME_UP' | 'HOST_SKIP';
+
 export type Action =
   | { type: 'JOIN'; player: Omit<PlayerSlot, 'joinOrder' | 'connected' | 'left'> }
   | { type: 'LEAVE'; by: string }

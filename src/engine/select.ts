@@ -22,7 +22,12 @@ export function eligibleDares(state: GameState, dares: Dare[]): Dare[] {
  */
 export function pickDare(state: GameState, playerId: string, dares: Dare[]): { dareId: string; rng: number } {
   const eligible = eligibleDares(state, dares);
-  const base = eligible.length ? eligible : dares;
+  // Never cross the game mode (family games must stay family-safe). Relax difficulty only.
+  const active = Math.max(state.players.filter((p) => !p.left).length, 1);
+  const base = eligible.length
+    ? eligible
+    : dares.filter((d) => d.modes.includes(state.config.mode) && d.minPlayers <= active);
+  if (!base.length) throw new Error(`No dares available for mode "${state.config.mode}"`);
   const mine = state.turns.filter((t) => t.playerId === playerId && t.dareId).map((t) => t.dareId);
   const lastMine = mine.at(-1);
   const used = new Set(state.usedDareIds);

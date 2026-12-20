@@ -38,6 +38,10 @@ insert into shared_challenges (result_ref, public_nickname, persona_id, complete
   ('r1', 'Tomi', 'christmas_menace', 8, 10, 700, '{}', now() + interval '30 days'),
   ('r2', 'Old', 'detty_champion', 5, 5, 300, '{}', now() - interval '1 day');
 
+-- 2b. A turn skipped before any dare was revealed has no dare id.
+insert into turns (game_session_id, dare_id, round, status)
+  select id, null, 1, 'timed_out' from game_sessions where room_id = '00000000-0000-0000-0000-0000000000a1';
+
 -- 3. A signed-in player sees only their own room.
 set local role authenticated;
 select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
@@ -65,14 +69,14 @@ begin
   end;
 end $$;
 
--- 5. Anyone can read unexpired challenges only; nobody reads events.
+-- 5. Challenges are not listable by clients (pages read them server-side); nor are rooms.
 reset role;
 set local role anon;
 do $$
 declare c int; r int;
 begin
   select count(*) into c from shared_challenges;
-  if c <> 1 then raise exception 'anon sees % challenges (want 1)', c; end if;
+  if c <> 0 then raise exception 'anon can list % challenges (want 0)', c; end if;
   select count(*) into r from rooms;
   if r <> 0 then raise exception 'anon sees % rooms', r; end if;
 end $$;

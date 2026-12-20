@@ -43,7 +43,7 @@ create table turns (
   id uuid primary key default gen_random_uuid(),
   game_session_id uuid not null references game_sessions (id) on delete cascade,
   player_id uuid references players (id) on delete set null,
-  dare_id text not null,
+  dare_id text, -- null when a turn was skipped before its dare was revealed
   round int not null check (round >= 1),
   status text not null,
   points int not null default 0 check (points >= 0),
@@ -121,8 +121,8 @@ alter table events enable row level security;
 create policy rooms_member_read on rooms for select to authenticated using (public.is_room_member(id));
 create policy players_member_read on players for select to authenticated using (public.is_room_member(room_id));
 create policy sessions_member_read on game_sessions for select to authenticated using (public.is_room_member(room_id));
-create policy challenges_public_read on shared_challenges for select to anon, authenticated using (expires_at > now());
--- turns, results, events: no client policies (server only).
+-- shared_challenges, turns, results, events: no client policies (server only).
+-- Challenge pages read a single row by id on the server, so challenges can't be listed in bulk.
 
 -- Clients never write directly.
 revoke insert, update, delete on rooms, players, game_sessions, turns, results, shared_challenges, events from anon, authenticated;

@@ -89,7 +89,8 @@ function resolve(s: GameState, turn: Turn, status: Extract<TurnStatus, 'complete
 function transferHostIfNeeded(s: GameState) {
   const host = s.players.find((p) => p.id === s.hostId);
   if (host && !host.left) return;
-  const next = activePlayers(s)[0];
+  const active = activePlayers(s);
+  const next = active.find((p) => p.connected) ?? active[0];
   if (next) s.hostId = next.id;
 }
 
@@ -111,6 +112,7 @@ export function applyAction(state: GameState, action: Action, now: number, dares
       if (s.status !== 'waiting') return fail('not_waiting');
       const existing = s.players.find((p) => p.id === action.player.id);
       if (existing) {
+        if (existing.left && activePlayers(s).length >= capacity(s.config)) return fail('room_full');
         existing.connected = true;
         existing.left = false;
         break;
@@ -170,7 +172,10 @@ export function applyAction(state: GameState, action: Action, now: number, dares
     case 'SKIP':
     case 'TIME_UP':
     case 'HOST_SKIP': {
-      if (s.status !== 'in_progress') return fail('invalid_transition');
+      if (s.status !== 'in_progress') {
+        // A late duplicate for a turn that already happened (e.g. a double tap on the final dare).
+        return fail(s.turns.some((t) => t.id === action.turnId) ? 'stale_turn' : 'invalid_transition');
+      }
       if (action.type === 'HOST_SKIP' && action.by !== s.hostId) return fail('not_host');
       if (!isActive(action.by)) return fail('unknown_player');
       const turn = currentTurn(s)!;

@@ -20,6 +20,9 @@ Browser party game for Detty December: play dares → Wrapped-style recap → pe
 - Fonts: `font-display` = Satoshi (local, `src/fonts`, ITF FFL), `font-sans` = Inter.
 - Absolute URLs only via `siteUrl()` (`NEXT_PUBLIC_SITE_URL`).
 - `src/engine/**` is pure: no React/Next/Supabase imports, no `Date.now()` / `Math.random()`. Time is passed in; randomness comes from the state seed.
+- Only `ClientActionType` actions may come from a request body; the server sets `by` from the caller. `JOIN`, `SET_CONNECTED`, `TRANSFER_HOST`, `EXPIRE` are server-internal.
+- `shared_challenges` has no client read policy: challenge pages fetch one row by id on the server with the admin client.
+- `turns.dare_id` is null for turns skipped before a dare was revealed.
 - Never auto-send or auto-post; never claim to verify a dare; skips are never shamed.
 - Placeholder visuals for now (palette, shapes, lucide icons, emoji). Photos only through `<PhotoSlot>`.
 - Touch targets ≥ 44px; honour `prefers-reduced-motion`.
