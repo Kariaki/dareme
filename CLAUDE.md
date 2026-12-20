@@ -31,9 +31,9 @@ Browser party game for Detty December: play dares → Wrapped-style recap → pe
 | 1 Engine + content | `track/engine` | `src/engine/select.ts`, `persona.ts`, `stats.ts`, `describe.ts`, `src/content/dares.ts`, `scripts/export-dares-review.ts`, `docs/DARES_REVIEW.md`, `docs/GAME_LOGIC.md` |
 | 2 Solo + recap | `track/solo` | `src/app/page.tsx`, `src/app/play/**`, `src/app/game/**`, `src/app/results/[sessionId]/page.tsx`, `src/app/how-to-play/**`, `src/app/privacy/**`, `src/components/game/**`, `src/components/recap/**`, `src/lib/solo/**`, `e2e/solo.spec.ts`, `playwright.config.ts` |
 | 3 Cards + sharing | `track/sharing` | `src/components/cards/**`, `src/lib/share/**`, `src/app/results/[sessionId]/share/**`, `src/app/challenge/**`, `src/app/api/challenges/**`, `src/app/opengraph-image.tsx`, `src/app/dev/cards/**`, `e2e/cards.spec.ts`, `docs/WHATSAPP_SHARING.md` |
-| 4 Multiplayer | `track/multiplayer` | `src/lib/rooms/**`, `src/lib/realtime/**`, `src/lib/auth/**`, `src/app/api/rooms/**`, `src/app/api/results/**`, `src/app/room/**`, `src/components/room/**`, `scripts/load-rooms.ts`, `e2e/rooms.spec.ts`, `docs/DATABASE.md`, `supabase/migrations/0002_*` onward |
+| 4 Multiplayer | `track/multiplayer` | `src/lib/rooms/**`, `src/lib/realtime/**`, `src/lib/auth/**`, `src/app/api/rooms/**`, `src/app/api/results/**`, `src/app/room/**`, `src/components/room/**`, `scripts/load-rooms.ts`, `e2e/rooms.spec.ts`, `docs/DATABASE.md`, new timestamped files in `supabase/migrations/` (never edit the init migration) |
 
-Shared and frozen (change only after telling the lead): `src/engine/types.ts`, `src/engine/schemas.ts`, `src/engine/constants.ts`, `supabase/migrations/0001_init.sql`, `src/components/ui/**`, `src/lib/results.ts`, `src/lib/analytics.ts`.
+Shared and frozen (change only after telling the lead): `src/engine/types.ts`, `src/engine/schemas.ts`, `src/engine/constants.ts`, `supabase/migrations/20261220000001_init.sql`, `src/components/ui/**`, `src/lib/results.ts`, `src/lib/analytics.ts`.
 
 ## Supabase status
-Project not yet connected. Migration `supabase/migrations/0001_init.sql` must be applied once the user provides the project.
+Hosted project not yet connected. Local dev: `supabase start` (Docker), `supabase db reset` applies migrations, `npm run db:test` runs the RLS smoke test. Apply to the hosted project with `supabase link` + `supabase db push` once the user provides it.
