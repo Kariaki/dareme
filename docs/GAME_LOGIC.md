@@ -115,3 +115,5 @@ In rooms the sentence ends with "Ranked 2 of 4 in the room."
 From master spec §14, enforced by `src/content/dares.test.ts`: original, warm Nigerian humour without forced slang or stereotypes. Never danger, alcohol, sexual content, harassment, recording people without consent, private information, illegal acts, strangers, public humiliation or spending money. A word list blocks the obvious slips. WhatsApp actions are optional extras: the app opens WhatsApp with the message ready and the player decides whether to send.
 
 Who can get each dare is set by its group in `dares.ts` (solo-able, needs a second player, needs 3+, couples only, family-safe or not). The `family_safe`, `two_player` and `group` tags are derived from that group.
+
+**Approval:** all 132 dares (d001–d132, mix 52 chill / 47 spicy / 33 chaos) were reviewed and approved by the product owner on 20 Dec 2026, as listed in `docs/DARES_REVIEW.md`. Any change to a dare after this needs a new review. Never renumber ids: saved games store them.
