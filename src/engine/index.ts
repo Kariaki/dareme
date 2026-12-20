@@ -4,6 +4,7 @@ export { applyAction, createGame, currentTurn } from './machine';
 export { nextRng } from './rng';
 export { pickDare, eligibleDares } from './select';
 export { computeStats, rankOf } from './stats';
-export { computeResult, computeAllResults, choosePersona } from './persona';
+export { computeResult, computeAllResults, choosePersona, PERSONA_RULES } from './persona';
+export { describeResult, type ResultDescription } from './describe';
 export { sanitiseNickname } from './nickname';
 export { PERSONAS, type PersonaMeta, type PersonaMotif } from './personas';

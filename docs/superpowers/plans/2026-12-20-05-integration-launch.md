@@ -24,7 +24,7 @@ As in `00-foundation.md`. Nothing launches publicly until **(a)** the user has a
 
 ### Task 1: Merge tracks (22 Dec)
 
-- [ ] **Step 1:** For each branch in order `track/engine`, `track/solo`, `track/sharing`, `track/multiplayer`: `git merge --no-ff <branch>`, then `npm run typecheck && npm test && npx playwright test` → all pass before the next merge.
+- [ ] **Step 1:** For each branch in order `track/engine`, `track/solo`, `track/sharing`, `track/multiplayer`: `git merge --no-ff <branch>`, then `npm run typecheck && npm test && npx playwright test` → all pass before the next merge. Merge `track/solo` before sharing and multiplayer (it adds `@playwright/test` to the lockfile). After merging multiplayer, check its room START route refuses fewer than 2 players in a family room (the engine allows 1 because Family is also played solo), and that no route accepts JOIN, SET_CONNECTED, TRANSFER_HOST or EXPIRE from a request body.
 - [ ] **Step 2:** Swap any local stubs (track 4's invite helpers) for the real `src/lib/share` functions; check `/challenge/[id]` → "Beat this score" pre-fills solo setup.
 - [ ] **Step 3:** Update solo e2e to assert the real persona names (`Fearless Legend` for all completed, `Professional Chicken` for all skipped).
 - [ ] **Step 4:** Commit `chore: integrate tracks`. Deploy a preview to Vercel; send the user the preview link.
