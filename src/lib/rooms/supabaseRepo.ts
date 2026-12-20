@@ -17,6 +17,16 @@ function fail(what: string, error: { message: string } | null): never {
   throw new Error(`${what}: ${error?.message ?? 'unknown error'}`);
 }
 
+function toRecord(data: RoomRow | null): RoomRecord | null {
+  if (!data) return null;
+  const session = Array.isArray(data.game_sessions) ? data.game_sessions[0] : data.game_sessions;
+  if (!session) return null;
+  return {
+    roomId: data.id, code: data.code, name: data.name, mode: data.mode, expiresAt: Date.parse(data.expires_at),
+    sessionId: session.id, state: session.state, version: session.version,
+  };
+}
+
 /** Production repo: Supabase Postgres through the service-role client (server only). */
 export class SupabaseRoomRepo implements RoomRepo {
   constructor(private db: SupabaseClient = createAdminClient()) {}
@@ -53,14 +63,19 @@ export class SupabaseRoomRepo implements RoomRepo {
       .eq('code', code)
       .maybeSingle<RoomRow>();
     if (error) fail('get room', error);
-    if (!data) return null;
-    const session = Array.isArray(data.game_sessions) ? data.game_sessions[0] : data.game_sessions;
-    if (!session) return null;
-    return {
-      roomId: data.id, code: data.code, name: data.name, mode: data.mode, expiresAt: Date.parse(data.expires_at),
-      sessionId: session.id, state: session.state, version: session.version,
-    };
+    return toRecord(data);
   }
+
+  async getBySessionId(sessionId: string): Promise<RoomRecord | null> {
+    const { data, error } = await this.db
+      .from('rooms')
+      .select('id, code, name, mode, expires_at, game_sessions!inner(id, state, version)')
+      .eq('game_sessions.id', sessionId)
+      .maybeSingle<RoomRow>();
+    if (error) fail('get room by session', error);
+    return toRecord(data);
+  }
+
 
   async findPlayerId(roomId: string, ownerId: string): Promise<string | null> {
     const { data, error } = await this.db.from('players').select('id').eq('room_id', roomId).eq('owner_id', ownerId).maybeSingle<{ id: string }>();

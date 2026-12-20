@@ -23,6 +23,7 @@ export type SaveResult = { ok: true; version: number } | { ok: false; reason: 'c
 export interface RoomRepo {
   insertRoom(r: Omit<RoomRecord, 'roomId' | 'sessionId' | 'version'>, host: { ownerId: string }): Promise<RoomRecord | 'code_taken'>;
   getByCode(code: string): Promise<RoomRecord | null>;
+  getBySessionId(sessionId: string): Promise<RoomRecord | null>;
   findPlayerId(roomId: string, ownerId: string): Promise<string | null>;
   insertPlayer(roomId: string, ownerId: string, nickname: string, avatar: AvatarId): Promise<string>;
   saveState(sessionId: string, state: GameState, expectedVersion: number): Promise<SaveResult>;
@@ -51,6 +52,11 @@ export class MemoryRoomRepo implements RoomRepo {
 
   async getByCode(code: string): Promise<RoomRecord | null> {
     const room = this.rooms.get(code);
+    return room ? structuredClone(room.rec) : null;
+  }
+
+  async getBySessionId(sessionId: string): Promise<RoomRecord | null> {
+    const room = this.bySession(sessionId);
     return room ? structuredClone(room.rec) : null;
   }
 
