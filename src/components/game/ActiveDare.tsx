@@ -3,7 +3,7 @@ import { Check, MessageCircle, Undo2 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import type { Dare } from '@/engine/types';
 import { Countdown } from './Countdown';
-import { DIFFICULTY_TONE, whatsappLink } from './labels';
+import { DIFFICULTY_TONE, dareTextSize, whatsappLink } from './labels';
 
 /** The dare is on. Optional timer and WhatsApp extra; the player reports Done or Skip. */
 export function ActiveDare({ dare, turnId, timer, onDone, onSkip, onTimeUp, disabled }: {
@@ -17,9 +17,9 @@ export function ActiveDare({ dare, turnId, timer, onDone, onSkip, onTimeUp, disa
 }) {
   const tone = DIFFICULTY_TONE[dare.difficulty];
   return (
-    <section className={`-mx-5 flex flex-1 flex-col gap-4 px-5 pb-4 pt-6 ${tone.bg} ${tone.fg}`} aria-labelledby="active-dare">
+    <section className={`-mx-5 flex flex-1 flex-col gap-4 px-5 pb-44 pt-6 ${tone.bg} ${tone.fg}`} aria-labelledby="active-dare">
       <p className="font-display text-sm font-black uppercase tracking-widest">You&apos;re on. Go!</p>
-      <h2 id="active-dare" className="break-words font-display text-[clamp(1.5rem,7vw,2.25rem)] font-black leading-[0.95] tracking-tight">
+      <h2 id="active-dare" className={`break-words font-display ${dareTextSize(dare.text, 'active')} font-black leading-[0.95] tracking-tight`}>
         {dare.text}
       </h2>
       {dare.instructions && <p className="text-base font-medium leading-snug opacity-90">{dare.instructions}</p>}
@@ -33,7 +33,7 @@ export function ActiveDare({ dare, turnId, timer, onDone, onSkip, onTimeUp, disa
         </a>
       )}
       <p className="text-sm opacity-80">Nobody&apos;s checking. Your crew is the judge.</p>
-      <div className="mt-auto flex flex-col gap-3 pt-2">
+      <div className={`fixed inset-x-0 bottom-0 z-20 mx-auto flex w-full max-w-[430px] flex-col gap-3 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 ${tone.bg}`}>
         <Button variant="secondary" size="lg" icon={Check} onClick={onDone} disabled={disabled}>
           Done
         </Button>
